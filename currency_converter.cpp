@@ -63,7 +63,14 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     return exchange_rate;
 }
 
-int main (std::string filename_1) {
+int main (int argc, char * argv[]) {
+    //I can't pass a string into int main for some stupid fracking reason so here I am doing all this weird stuff instead.
+    if (argc < 2) {
+        //error
+        std::cerr << "Usage: <filename>\n";
+        return 1;
+    }
+    std::string filename_1 = argv[1]; // argv[0] is the program's own name
     //pass into main: std::string filename_1
     //std::string filename_1;
     //std::cin >> filename_1;

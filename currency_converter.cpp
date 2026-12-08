@@ -25,13 +25,13 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     double exchange_rate;
     std::string filename_2;
     //US Dollars
-    if (currency_to == "USD") {filename_2 = "usd_exchange_rate";}
+    if (currency_to == "USD") {filename_2 = "usd_exchange_rates";}
     //Euro
-    else if (currency_to == "EUR") {filename_2 = "eur_exchange_rate";}
+    else if (currency_to == "EUR") {filename_2 = "eur_exchange_rates";}
     //JP Yen
-    else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rate";}
+    else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rates";}
     //AU Dollars
-    else if (currency_to == "AUD") {filename_2 = "aud_exchange_rate";}
+    else if (currency_to == "AUD") {filename_2 = "aud_exchange_rates";}
     //half-assed monkey-proofing.
     else {std::cout << "ERROR: that currency is not supported.\n"; abort();}
 
@@ -55,7 +55,7 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
         };
         //grabs the exchange rate, needs pt2 active & be on an odd line.
         if (pt2_active == true && i % 2 == 1) {
-            exchange_rate == std::stoi(vec[i]);
+            exchange_rate = std::stoi(vec[i]);
             pt2_active = false;
             //return exchange_rate;
         }

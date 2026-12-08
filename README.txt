@@ -1,5 +1,8 @@
 README
 
+edit the "currency.txt" file in order to give the program input.
+when editing currency.txt, follow the given formatting otherwise the program will not function properly.
+
 Make sure ALL text files are present in the same directory as the program at run time, they are required to function.
 
 run like this: ex. "./a.out currency.txt"

@@ -1,0 +1,13 @@
+/// usd = united states dollar, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound, jpy = japanese yen.
+USD
+1.52
+CNY
+0.23
+KRW
+0.0012
+EUR
+1.66
+GBP
+1.98
+JPY
+0.0095

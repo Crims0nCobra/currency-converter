@@ -1,4 +1,4 @@
-/// jpy = japanese yen, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound.
+/// jpy = japanese yen, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound, aud = australian dollar.
 JPY
 0.0062
 CNY
@@ -9,3 +9,5 @@ EUR
 1.09
 GBP
 1.3
+AUD
+0.66

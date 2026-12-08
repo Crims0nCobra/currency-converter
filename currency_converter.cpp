@@ -25,8 +25,12 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     std::string filename_2;
     //US Dollars
     if (currency_to == "USD") {filename_2 = "usd_exchange_rate";}
+    //Euro
+    if (currency_to == "EUR") {filename_2 = "eur_exchange_rate";}
     //JP Yen
     else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rate";}
+    //AU Dollars
+    if (currency_to == "AUD") {filename_2 = "aud_exchange_rate";}
     //half-assed monkey-proofing.
     else {std::cout << "ERROR: that currency is not supported.\n"; abort();}
 

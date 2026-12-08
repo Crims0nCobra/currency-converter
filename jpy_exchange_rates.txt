@@ -1,4 +1,4 @@
-/// usd = united states dollar, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound.
+/// usd = united states dollar, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound, aud = australian dollar.
 USD
 160
 CNY
@@ -9,3 +9,5 @@ EUR
 174
 GBP
 208
+AUD
+105

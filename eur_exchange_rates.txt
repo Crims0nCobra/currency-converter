@@ -1,0 +1,13 @@
+/// usd = united states dollar, cny = chinese yuan, krw = korean won, aud = australian dollar, gbp = great british pound, jpy = japanese yen.
+USD
+0.92
+CNY
+0.14
+KRW
+0.0007
+AUD
+0.6
+GBP
+1.2
+JPY
+0.0057

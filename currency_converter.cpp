@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <iomanip>
 
 //self-explanatory, copies the contents of a text file into the provided vector. each line of the file is it's own element within the vector.
 //make sure the provided vector is completely empty, it WILL be CLEARED, so make sure it really is empty.
@@ -25,13 +26,13 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     double exchange_rate;
     std::string filename_2;
     //US Dollars
-    if (currency_to == "USD") {filename_2 = "usd_exchange_rates";}
+    if (currency_to == "USD") {filename_2 = "usd_exchange_rates.txt";}
     //Euro
-    else if (currency_to == "EUR") {filename_2 = "eur_exchange_rates";}
+    else if (currency_to == "EUR") {filename_2 = "eur_exchange_rates.txt";}
     //JP Yen
-    else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rates";}
+    else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rates.txt";}
     //AU Dollars
-    else if (currency_to == "AUD") {filename_2 = "aud_exchange_rates";}
+    else if (currency_to == "AUD") {filename_2 = "aud_exchange_rates.txt";}
     //half-assed monkey-proofing.
     else {std::cout << "ERROR: that currency is not supported.\n"; abort();}
 
@@ -41,8 +42,8 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     file_2.close();
 
     //if % 2 = 0 then its even, else its odd.
+    bool pt2_active = false;
     for (int i = 1; i < (vec.size()); i++) {
-        bool pt2_active = false;
 
         //if line number is even
         if (i % 2 == 0) {
@@ -55,7 +56,7 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
         };
         //grabs the exchange rate, needs pt2 active & be on an odd line.
         if (pt2_active == true && i % 2 == 1) {
-            exchange_rate = std::stoi(vec[i]);
+            exchange_rate = std::stod(vec[i]);
             pt2_active = false;
             //return exchange_rate;
         }
@@ -88,7 +89,7 @@ int main (int argc, char * argv[]) {
     std::string currency_from = vec_1[1];
     //currency we're converting to.
     std::string currency_to = vec_1[3];
-    double amnt = std::stoi(vec_1[2]);
+    double amnt = std::stod(vec_1[2]);
     //find the exchange rate.
     double exchange_rate = exchange_rate_finder(currency_from, currency_to, vec_1);
     //actual conversion.
@@ -98,7 +99,7 @@ int main (int argc, char * argv[]) {
     std::ofstream file_one(filename_1);
     if (file_one.is_open()) {
         //write result to original text file.
-        file_one << currency_from << "\n" << amnt << "\n" << currency_to << "\n" << result; //<< "\n";
+        file_one << std::fixed << std::setprecision(2) << currency_from << "\n" << amnt << "\n" << currency_to << "\n" << result; //<< "\n";
         //close file.
         file_one.close();
     }

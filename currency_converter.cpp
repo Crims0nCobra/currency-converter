@@ -12,6 +12,7 @@ void file_to_vec(std::ifstream &file, std::vector<std::string> &empty_vec) {
     empty_vec.shrink_to_fit();
     std::string line;
     //adds each line of the file to the vector as a seperate element.
+    empty_vec.push_back("\n");
     while (std::getline(file, line)) {
         //remember: vectors start at 0, text files start at 1.
         empty_vec.push_back(line);
@@ -26,11 +27,11 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     //US Dollars
     if (currency_to == "USD") {filename_2 = "usd_exchange_rate";}
     //Euro
-    if (currency_to == "EUR") {filename_2 = "eur_exchange_rate";}
+    else if (currency_to == "EUR") {filename_2 = "eur_exchange_rate";}
     //JP Yen
     else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rate";}
     //AU Dollars
-    if (currency_to == "AUD") {filename_2 = "aud_exchange_rate";}
+    else if (currency_to == "AUD") {filename_2 = "aud_exchange_rate";}
     //half-assed monkey-proofing.
     else {std::cout << "ERROR: that currency is not supported.\n"; abort();}
 
@@ -40,13 +41,11 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
     file_2.close();
 
     //if % 2 = 0 then its even, else its odd.
-    for (int i = 1; i < vec.size(); i++) {
+    for (int i = 1; i < (vec.size()); i++) {
         bool pt2_active = false;
 
         //if line number is even
         if (i % 2 == 0) {
-            //lol i tried to print out a vector like this and was confused why my program wasnt printing anything for so long lol.
-            //std::cout << vec[i];
 
             //check if correct currency.
             if (currency_from == vec[i]) {
@@ -57,6 +56,7 @@ double exchange_rate_finder (std::string currency_from, std::string currency_to,
         //grabs the exchange rate, needs pt2 active & be on an odd line.
         if (pt2_active == true && i % 2 == 1) {
             exchange_rate == std::stoi(vec[i]);
+            pt2_active = false;
             //return exchange_rate;
         }
     }
@@ -98,7 +98,7 @@ int main (int argc, char * argv[]) {
     std::ofstream file_one(filename_1);
     if (file_one.is_open()) {
         //write result to original text file.
-        file_one << "\n" << result << "\n";
+        file_one << currency_from << "\n" << amnt << "\n" << currency_to << "\n" << result; //<< "\n";
         //close file.
         file_one.close();
     }

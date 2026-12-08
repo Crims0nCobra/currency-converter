@@ -1,0 +1,11 @@
+/// jpy = japanese yen, cny = chinese yuan, krw = korean won, eur = euro, gbp = great british pound.
+JPY
+0.0062
+CNY
+0.15
+KRW
+0.00076
+EUR
+1.09
+GBP
+1.3

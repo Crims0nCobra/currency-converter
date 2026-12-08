@@ -1,0 +1,94 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <fstream>
+
+//self-explanatory, copies the contents of a text file into the provided vector. each line of the file is it's own element within the vector.
+//make sure the provided vector is completely empty, it WILL be CLEARED, so make sure it really is empty.
+void file_to_vec(std::ifstream &file, std::vector<std::string> &empty_vec) {
+    //clear vector
+    empty_vec.clear();
+    //shrink vector to save on memory and stuff.
+    empty_vec.shrink_to_fit();
+    std::string line;
+    //adds each line of the file to the vector as a seperate element.
+    while (std::getline(file, line)) {
+        //remember: vectors start at 0, text files start at 1.
+        empty_vec.push_back(line);
+    }
+}
+
+//obtains and returns the exchange rate of the provided currencies.
+//obtains exchange rate data from its own seperate text file, remember to update this every once nad a while as exchange rates change.
+double exchange_rate_finder (std::string currency_from, std::string currency_to, std::vector<std::string> vec) {
+    double exchange_rate;
+    std::string filename_2;
+    //US Dollars
+    if (currency_to == "USD") {filename_2 = "usd_exchange_rate";}
+    //JP Yen
+    else if (currency_to == "JPY") {filename_2 = "jpy_exchange_rate";}
+    //half-assed monkey-proofing.
+    else {std::cout << "ERROR: that currency is not supported.\n"; abort();}
+
+    //open corresponding exchange rate file.
+    std::ifstream file_2(filename_2);
+    file_to_vec(file_2, vec);
+    file_2.close();
+
+    //if % 2 = 0 then its even, else its odd.
+    for (int i = 1; i < vec.size(); i++) {
+        bool pt2_active = false;
+
+        //if line number is even
+        if (i % 2 == 0) {
+            //lol i tried to print out a vector like this and was confused why my program wasnt printing anything for so long lol.
+            //std::cout << vec[i];
+
+            //check if correct currency.
+            if (currency_from == vec[i]) {
+                //tells it it's okay to move on to the next step, which will require the line/element after this one to be being currently accessed.
+                pt2_active = true;
+            }
+        };
+        //grabs the exchange rate, needs pt2 active & be on an odd line.
+        if (pt2_active == true && i % 2 == 1) {
+            exchange_rate == std::stoi(vec[i]);
+            //return exchange_rate;
+        }
+    }
+    return exchange_rate;
+}
+
+int main (std::string filename_1) {
+    //pass into main: std::string filename_1
+    //std::string filename_1;
+    //std::cin >> filename_1;
+    std::vector<std::string> vec_1 = {};
+    std::vector<std::string> vec_2 = {};
+
+    //open file.
+    std::ifstream file_1(filename_1);
+    //convert to vector.
+    file_to_vec(file_1, vec_1);
+    //close file.
+    file_1.close();
+    
+    //currency we're converting from.
+    std::string currency_from = vec_1[1];
+    //currency we're converting to.
+    std::string currency_to = vec_1[3];
+    double amnt = std::stoi(vec_1[2]);
+    //find the exchange rate.
+    double exchange_rate = exchange_rate_finder(currency_from, currency_to, vec_1);
+    //actual conversion.
+    double result = (amnt * exchange_rate);
+    
+    //re-open original file, but instead of reading, this time we're writing.
+    std::ofstream file_one(filename_1);
+    if (file_one.is_open()) {
+        //write result to original text file.
+        file_one << "\n" << result << "\n";
+        //close file.
+        file_one.close();
+    }
+}
